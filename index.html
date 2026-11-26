@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Звёздные пожелания</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2eb;color:#282641;font:16px "DM Sans",Arial,sans-serif}main,header{max-width:1100px;margin:auto;padding:0 24px}header{height:70px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #d7d2ca;font:22px Georgia,serif}.logo{color:#956739;font-size:34px}h1,h2,p{margin:0}h1{font:clamp(38px,5vw,64px)/1.15 Georgia,serif;letter-spacing:-.045em;margin:32px 0 10px}.intro{color:#655e65;margin-bottom:26px}main{padding-bottom:35px}.layout{display:grid;grid-template-columns:minmax(300px,.86fr) minmax(380px,1.14fr);gap:24px}.settings{border:1px solid #d9d2c7;border-radius:18px;background:#fffdf8;padding:26px}.settings h2{font:28px Georgia,serif;margin-bottom:22px}label,legend{font-weight:600;font-size:14px}fieldset{padding:0;border:0;margin:0 0 18px}legend{margin-bottom:9px}.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}button,input,select{font:inherit;color:inherit}button{cursor:pointer}.signs button{background:transparent;border:1px solid #e3dcd4;border-radius:8px;min-height:38px;font-size:13px}.signs span{font-size:17px;color:#806b99;margin-right:4px}.signs [aria-pressed=true]{background:#eee6f6;color:#3c2757;border-color:#937bab}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}input,select{display:block;width:100%;min-width:0;height:42px;margin-top:8px;background:white;border:1px solid #d7cfc7;border-radius:8px;padding:0 8px;font-size:14px}.action{margin-top:22px;border:0;border-radius:9px;background:#403051;color:white;width:100%;padding:13px}.action:hover{background:#57406c}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9a72bb;outline-offset:2px}.sky{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 120%,#634c79,transparent 75%),linear-gradient(130deg,#22263e,#302c47);color:#fff7e6;padding:32px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;gap:14px}.sky:before{content:"";position:absolute;inset:11px;border:1px solid #f0d7a849;border-radius:12px;pointer-events:none}.sky canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.stamp{color:#efcf9e;letter-spacing:.13em;font-size:12px;text-transform:uppercase}.medal{width:72px;height:72px;border:1px solid #c7ab79;border-radius:50%;outline:1px dashed #c7ab7970;outline-offset:5px;display:grid;place-items:center;color:#f2d6a3;font-size:44px;margin:8px}.sky h2{font:38px Georgia,serif}.wish{font:clamp(21px,2.2vw,28px)/1.35 Georgia,serif;max-width:480px;text-wrap:pretty}.copy{border:1px solid #d6c5d380;background:#30293f;color:#fff6ea;border-radius:25px;padding:9px 18px;font-size:14px}.copy:hover{background:#55465f}.status{font-size:13px;min-height:16px}.bottom{display:grid;justify-items:center;gap:5px}@media(max-width:750px){.layout{grid-template-columns:1fr}.sky{min-height:360px}.settings{padding:20px}main,header{padding-left:16px;padding-right:16px}h1{margin-top:22px}.layout{gap:14px}}
+</style>
+<header><span class="logo" aria-hidden="true">✧</span> Звёздная почта</header>
+<main><h1>Пожелание на день</h1><p class="intro">Выберите знак зодиака, дату и настроение для вашей открытки.</p>
+<div class="layout"><section class="settings"><h2>Конструктор</h2><fieldset><legend>Знак зодиака</legend><div class="signs" id="signs"></div></fieldset><div class="fields"><label>Дата<input id="day" type="date" required></label><label>Настроение<select id="tone"><option>Тёплое</option><option>Вдохновляющее</option><option>Шутливое</option></select></label></div><button class="action" id="again">✧ &nbsp; Ещё пожелание</button></section>
+<section class="sky" aria-label="Открытка"><canvas aria-hidden="true"></canvas><div class="stamp" id="stamp"></div><div class="medal" id="symbol" aria-hidden="true"></div><h2 id="sign"></h2><p class="wish" aria-live="polite" id="wish"></p><div class="bottom"><button class="copy" id="copy">Скопировать пожелание</button><span class="status" id="status" role="status"></span></div></section></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const names='Овен Телец Близнецы Рак Лев Дева Весы Скорпион Стрелец Козерог Водолей Рыбы'.split(' ');
+const motifs=[
+['Пусть смелая идея найдёт своего первого союзника.','Желаю радости от первого шага.','Пусть сегодня легко начнётся то, о чём давно мечталось.'],
+['Пусть дома пахнет чем-нибудь вкусным.','Желаю неспешного утра с любимой чашкой в руках.','Пусть привычная дорога приведёт в уютное место.'],
+['Пусть случайный разговор подарит чудесную идею.','Желаю встретить человека, с которым можно говорить обо всём.','Пусть найдутся точные слова для важного письма.'],
+['Пусть близкий человек обнимет в нужный момент.','Желаю вечера, когда за одним столом собираются свои.','Пусть знакомая мелодия вернёт доброе воспоминание.'],
+['Пусть сегодня прозвучат аплодисменты в твою честь.','Желаю от души порадоваться собственному успеху.','Пусть у твоей идеи появится благодарный зритель.'],
+['Пусть сложная задача разложится на простые шаги.','Желаю заметить красоту в маленькой детали.','Пусть в списке дел появится время для себя.'],
+['Пусть среди разных вариантов отыщется тот, что тебе по душе.','Желаю разговора, после которого на сердце легко.','Пусть в дне будет поровну дела и отдыха.'],
+['Пусть давняя загадка откроет свой секрет.','Желаю решимости задать самый интересный вопрос.','Пусть хватит времени дочитать историю до разгадки.'],
+['Пусть новая тропинка приведёт к приятному открытию.','Желаю найти повод отправиться на маленькую прогулку.','Пусть сегодня на твоей карте появится любимое место.'],
+['Пусть ещё одна ступенька к мечте окажется под ногами.','Желаю оглянуться и порадоваться пройденному пути.','Пусть большое дело начнётся с маленькой удачи.'],
+['Пусть необычная задумка найдёт пару умелых рук.','Желаю открыть новое применение привычной вещи.','Пусть рядом окажется тот, кто скажет «А давай попробуем!».'],
+['Пусть воображение подскажет начало красивой истории.','Желаю услышать любимую песню в самый подходящий момент.','Пусть мечта обретёт первые краски на бумаге.']];
+const endings=[
+['И пусть рядом будет тот, кому хочется об этом рассказать.','А вечером пусть ждёт мягкий свет и любимая книга.','Желаю получить добрую весточку издалека.','И пусть кто-нибудь сегодня заваривает чай именно для тебя.','Пусть останется минутка просто посмотреть на небо.','Желаю сохранить самый светлый момент дня в памяти.'],
+['Дай своей задумке шанс, даже если пока это лишь набросок.','Попробуй сегодня то, что давно вызывало любопытство.','Запомни это чувство и возьми его с собой в завтрашний день.','Поделись мечтой с тем, кто умеет верить в тебя.','Разреши себе начать с самого интересного.','Отпразднуй даже крошечную победу!'],
+['А будильнику желаю научиться приносить завтрак.','Пусть печенье к чаю таинственно удвоится!','И пусть все очереди сегодня играют в прятки.','А носкам желаю хотя бы день путешествовать парами.','Пусть бутерброд всегда приземляется маслом вверх!','И пусть у хорошего настроения сядет навигатор прямо у твоего дома.']];
+let chosen=0,variant=0;
+const now=new Date();
+$('day').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+names.forEach((name,i)=>{const b=document.createElement('button');b.innerHTML='<span aria-hidden="true">'+String.fromCodePoint(9800+i)+'︎</span>'+name;b.onclick=()=>{chosen=i;reset()};$('signs').append(b)});
+function reset(){variant=0;render()}
+function render(){
+if(!$('day').value){$('day').reportValidity();return}
+const date=new Date($('day').value+'T12:00:00'), ordinal=Math.floor(Date.parse($('day').value+'T00:00:00Z')/86400000);
+const index=((ordinal+chosen*7+variant*5)%18+18)%18;
+$('sign').textContent=names[chosen];$('symbol').textContent=String.fromCodePoint(9800+chosen)+'︎';
+$('stamp').textContent=date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+$('wish').textContent=motifs[chosen][index%3]+' '+endings[$('tone').selectedIndex][Math.floor(index/3)];
+[...$('signs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===chosen));$('status').textContent='';
+}
+$('day').onchange=reset;$('tone').onchange=reset;$('again').onclick=()=>{variant++;render()};
+$('copy').onclick=async()=>{const value=[$('sign').textContent+' · '+$('stamp').textContent,$('wish').textContent].join('\n');try{await navigator.clipboard.writeText(value)}catch{const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){const r=document.createRange();r.selectNodeContents($('wish'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('status').textContent='Текст выделен. Выберите «Копировать».';return}}$('status').textContent='Пожелание скопировано'};
+const canvas=document.querySelector('canvas');
+function stars(){const w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=w*2;canvas.height=h*2;const c=canvas.getContext('2d');c.scale(2,2);
+for(let i=1;i<95;i++){const x=(i*137.51%101)/101*w,y=(i*i*17.72%103)/103*h;c.fillStyle=i%3?'#e8d5b45c':'#fff1ca99';c.beginPath();c.arc(x,y,i%7===0?1.6:.8,0,Math.PI*2);c.fill()}
+c.strokeStyle='#ebcd9638';for(let j=0;j<3;j++){c.beginPath();c.arc(-25,h+60,100+j*15,0,Math.PI*2);c.stroke();c.beginPath();c.arc(w+22,-44,106+j*14,0,Math.PI*2);c.stroke()}}
+new ResizeObserver(stars).observe(canvas);render();
+</script></html>
